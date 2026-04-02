@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // const API_BASE = `${process.env.REACT_APP_BACKEND_URL}/api`;
-const API_BASE = `http://192.168.1.5:8000/api`;
+const API_BASE = `https://isochroous-unlidded-elvina.ngrok-free.dev//api`;
 
 
 // API with token + JSON content type
