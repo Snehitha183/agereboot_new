@@ -43,9 +43,11 @@ const AVATAR_COLORS = [
 ];
 
 function getAvatarColor(name) {
+  const safeName = name || "A";  // ← use safeName everywhere below
   let hash = 0;
-  for (let i = 0; i < (name || "A").length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  for (let i = 0; i < safeName.length; i++) 
+    hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
+  return AVATAR_COLORS[Math.abs(hash) % safeName.length];
 }
 
 function timeAgo(ts) {
@@ -229,7 +231,7 @@ function FeedCard({ item, currentUserId, onLike, onComment, style }) {
         <div className="px-4 pb-3 border-t border-white/5 pt-2 space-y-2">
           {comments.slice(-3).map(c => (
             <div key={c.id} className="flex items-start gap-2">
-              <div className={`w-6 h-6 rounded-full bg-gradient-to-br ${getAvatarColor(c.user_name)} flex items-center justify-center shrink-0`}>
+              <div className={`w-6 h-6 rounded-full bg-gradient-to-br ${getAvatarColor(c?.user_name)} flex items-center justify-center shrink-0`}>
                 <span className="text-white text-[9px] font-bold">{c.user_name?.[0] || "A"}</span>
               </div>
               <div className="flex-1 min-w-0">
@@ -288,28 +290,48 @@ function ComposeModal({ user, onClose, onPost }) {
   };
 
   const removePhoto = () => { setPhoto(null); setPhotoPreview(null); if (fileRef.current) fileRef.current.value = ""; };
+const handlePost = async () => {
+  if (!text.trim() && !photo) return;
+  setPosting(true);
+  try {
+    let photoId = null;
+    if (photo) {
+      setUploading(true);
+      const formData = new FormData();
+      formData.append("file", photo);
 
-  const handlePost = async () => {
-    if (!text.trim() && !photo) return;
-    setPosting(true);
-    try {
-      let photoId = null;
-      if (photo) {
-        setUploading(true);
-        const formData = new FormData();
-        formData.append("file", photo);
-        const uploadRes = await api.post("/feed/upload-photo", formData, { headers: { "Content-Type": "multipart/form-data" } });
-        photoId = uploadRes.data?.photo_id;
-        setUploading(false);
+      const token = localStorage.getItem("agereboot_token");
+      const res = await fetch(
+        `https://isochroous-unlidded-elvina.ngrok-free.dev/api/feed/upload-photo`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "ngrok-skip-browser-warning": "true",
+          },
+          body: formData,
+        }
+      );
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || "Upload failed");
       }
-      await onPost(text, mood?.type || "post", photoId);
-      onClose();
-    } catch (err) {
-      const msg = err.response?.data?.detail || "Failed to post";
-      toast.error(msg);
+
+      const uploadData = await res.json();
+      photoId = uploadData.photo_id;
+      setUploading(false);
     }
-    finally { setPosting(false); setUploading(false); }
-  };
+
+    await onPost(text, mood?.type || "post", photoId);
+    onClose();
+  } catch (err) {
+    toast.error(err.message || err.response?.data?.detail || "Failed to post");
+  } finally {
+    setPosting(false);
+    setUploading(false);
+  }
+};
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in" onClick={onClose}>
@@ -438,7 +460,7 @@ function TrendingWidget({ leaderboard }) {
             <span className={`w-5 text-right font-mono text-xs font-bold ${i === 0 ? "text-amber-400" : i === 1 ? "text-slate-300" : i === 2 ? "text-amber-600" : "text-stellar-dim"}`}>
               {i === 0 ? <Crown size={14} className="text-amber-400 inline" /> : `#${i + 1}`}
             </span>
-            <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${getAvatarColor(p.name)} flex items-center justify-center`}>
+            <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${getAvatarColor(p?.name)} flex items-center justify-center`}>
               <span className="text-white text-[10px] font-bold">{p.name?.[0]}</span>
             </div>
             <div className="flex-1 min-w-0">

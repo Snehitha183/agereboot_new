@@ -11,10 +11,10 @@ function DoctorSlotPicker({ doctorId, onBook }) {
   const [selectedTime, setSelectedTime] = useState(null);
   const [reason, setReason] = useState("");
   const [booking, setBooking] = useState(false);
-
+console.log("DoctorSlotPicker rendered with doctorId:", doctorId);
   useEffect(() => {
     if (!doctorId) return;
-    api.get(`/api/video-consultation/available-slots/${doctorId}`).then(r => {
+    api.get(`/video-consultation/available-slots/${doctorId.id}`).then(r => {
       setDoctor(r.data.doctor); setSlots(r.data.slots || []);
     });
   }, [doctorId]);
@@ -22,8 +22,8 @@ function DoctorSlotPicker({ doctorId, onBook }) {
   const handleBook = async () => {
     setBooking(true);
     try {
-      const r = await api.post("/api/video-consultation/book", {
-        doctor_id: doctorId, scheduled_date: selectedDate, scheduled_time: selectedTime, reason,
+      const r = await api.post("/video-consultation/book", {
+        doctor_id: doctorId.id, scheduled_date: selectedDate, scheduled_time: selectedTime, reason,
       });
       onBook(r.data.consultation);
     } catch {} finally { setBooking(false); }
@@ -120,9 +120,10 @@ export default function VideoConsultationPage() {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [careTeam, setCareTeam] = useState([]);
 
+
   useEffect(() => {
-    api.get("/api/video-consultation/my-consultations").then(r => setConsultations(r.data.consultations || []));
-    api.get("/api/care-team").then(r => setCareTeam(r.data.care_team || [])).catch(() => {});
+    api.get("/video-consultation/my-consultations").then(r => setConsultations(r.data.consultations || []));
+    api.get("/care-team").then(r => setCareTeam(r.data.members || [])).catch(() => {});
   }, []);
 
   const handleJoin = (id) => { navigate(`/video-call/${id}`); };
@@ -149,7 +150,10 @@ export default function VideoConsultationPage() {
               <h3 className="text-sm font-semibold text-white mb-3">Select Doctor</h3>
               <div className="space-y-2">
                 {careTeam.map(doc => (
-                  <button key={doc.id} onClick={() => setSelectedDoctor(doc.id)}
+                <button key={doc.id} onClick={() => {
+  console.log("Selected doctor:", doc);
+  setSelectedDoctor(doc);
+}}
                     className="w-full flex items-center gap-3 p-3 bg-[#1E1E3A] rounded-lg hover:bg-[#2A2A4A] transition-all text-left">
                     <div className="w-10 h-10 rounded-full bg-[#7B35D8]/20 flex items-center justify-center"><User size={18} className="text-[#7B35D8]" /></div>
                     <div className="flex-1"><div className="text-sm text-white">{doc.name}</div><div className="text-xs text-slate-500">{doc.role?.replace(/_/g, " ")}</div></div>

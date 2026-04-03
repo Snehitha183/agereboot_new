@@ -14,7 +14,7 @@ export default function LocationPermissionPage() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          api.put("/api/employee/address", {
+          api.put("/employee/address/update", {
             latitude: pos.coords.latitude,
             longitude: pos.coords.longitude,
             address_type: "home",

@@ -29,10 +29,10 @@ function BookingFlow({ onBooked }) {
   const [addressConfirmed, setAddressConfirmed] = useState(false);
 
   useEffect(() => {
-    api.get("/api/patient-booking/available-slots").then(r => setSlots(r.data.available_dates || []));
-    api.get("/api/patient-booking/post-consultation").then(r => setPostConsult(r.data));
-    api.get("/api/video-consultation/biomarker-panels").then(r => setPanels(r.data));
-    api.get("/api/employee/address").then(r => {
+    api.get("/patient-booking/available-slots").then(r => setSlots(r.data.available_dates || []));
+    api.get("/patient-booking/post-consultation").then(r => setPostConsult(r.data));
+    api.get("/video-consultation/biomarker-panels").then(r => setPanels(r.data));
+    api.get("/employee/address").then(r => {
       if (r.data.address?.address_line) { setAddress(r.data.address); setAddressConfirmed(true); }
     }).catch(() => {});
   }, []);
@@ -255,7 +255,7 @@ export default function BookLabTestPage() {
   const [showBooking, setShowBooking] = useState(true);
 
   useEffect(() => {
-    api.get("/api/patient-booking/my-bookings").then(r => {
+    api.get("/patient-booking/my-bookings").then(r => {
       const b = r.data.bookings || [];
       setBookings(b);
       if (b.length > 0) setShowBooking(false);

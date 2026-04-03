@@ -13,7 +13,7 @@ export default function ChallengesPage() {
 
   const fetchChallenges = useCallback(async () => {
     try {
-      const res = await api.get("/challenges");
+      const res = await api.get("/employee/challenges/list");
       setChallenges(res.data?.challenges || []);
     } catch (err) { console.error(err); }
     finally { setLoading(false); }
@@ -23,7 +23,7 @@ export default function ChallengesPage() {
 
   const handleJoin = async (id) => {
     try {
-      await api.post(`/challenges/${id}/join`);
+      await api.post(`/employee/challenges/${id}/join`);
       toast.success("Challenge accepted!");
       fetchChallenges();
     } catch (err) { toast.error("Failed to join"); }
@@ -31,7 +31,7 @@ export default function ChallengesPage() {
 
   const handleProgress = async (id) => {
     try {
-      const res = await api.post(`/challenges/${id}/progress`, { increment: 1 });
+      const res = await api.post(`/employee/challenges/${id}/progress`, { increment: 1 });
       if (res.data.completed) toast.success("Challenge completed! Rewards earned!");
       else toast.success(`Progress: ${res.data.progress}/${res.data.target}`);
       fetchChallenges();

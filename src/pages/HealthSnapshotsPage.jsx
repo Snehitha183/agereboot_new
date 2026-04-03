@@ -63,25 +63,64 @@ export default function HealthSnapshotsPage() {
     setUploadPreview(URL.createObjectURL(file));
   };
 
-  const handleUpload = async () => {
-    if (!uploadFile) return;
-    setUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append("file", uploadFile);
-      await api.post(`/health-snapshots/upload?category=${uploadCat}&notes=${encodeURIComponent(uploadNotes)}`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      toast.success("Snapshot saved!");
-      setShowUpload(false);
-      setUploadFile(null);
-      setUploadPreview(null);
-      setUploadNotes("");
-      fetchSnapshots();
-    } catch (err) { toast.error(err.response?.data?.detail || "Upload failed"); }
-    finally { setUploading(false); }
-  };
+  // const handleUpload = async () => {
+  //   if (!uploadFile) return;
+  //   setUploading(true);
+  //   try {
+  //     const formData = new FormData();
+  //     formData.append("file", uploadFile);
+  //     await api.post(`/health-snapshots/upload?category=${uploadCat}&notes=${encodeURIComponent(uploadNotes)}`, formData, {
+  //       headers: { "Content-Type": "multipart/form-data" },
+  //     });
+  //     toast.success("Snapshot saved!");
+  //     setShowUpload(false);
+  //     setUploadFile(null);
+  //     setUploadPreview(null);
+  //     setUploadNotes("");
+  //     fetchSnapshots();
+  //   } catch (err) { toast.error(err.response?.data?.detail || "Upload failed"); }
+  //   finally { setUploading(false); }
+  // };
+const handleUpload = async () => {
+  if (!uploadFile) return;
+  setUploading(true);
+  try {
+    const formData = new FormData();
+    formData.append("file", uploadFile);
 
+    const token = localStorage.getItem("agereboot_token");
+
+    const res = await fetch(
+      `https://isochroous-unlidded-elvina.ngrok-free.dev/api/health-snapshots/upload?category=${uploadCat}&notes=${encodeURIComponent(uploadNotes)}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
+          // ✅ NO Content-Type — browser sets multipart/form-data + boundary
+        },
+        body: formData,
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || "Upload failed");
+    }
+
+    toast.success("Snapshot saved!");
+    setShowUpload(false);
+    setUploadFile(null);
+    setUploadPreview(null);
+    setUploadNotes("");
+    if (fileRef.current) fileRef.current.value = "";
+    fetchSnapshots();
+  } catch (err) {
+    toast.error(err.message || "Upload failed");
+  } finally {
+    setUploading(false);
+  }
+};
   const handleDelete = async (id) => {
     try {
       await api.delete(`/health-snapshots/${id}`);

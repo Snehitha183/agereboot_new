@@ -157,13 +157,7 @@ const handleForgotPassword = async () => {
         <div className="glass-card rounded-lg p-8 cosmic-glow">
           <h2 className="font-display text-xl font-bold text-stellar mb-1 uppercase tracking-wide">Authenticate</h2>
           <p className="text-stellar-dim text-sm mb-5 font-body">Enter the arena. Your biology is the scoreboard.</p>
-          <div className="mb-5 rounded-md border border-violet-400/15 bg-violet-500/[0.08] p-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-violet-200">HR Demo Credentials</p>
-            <div className="mt-2 space-y-1 text-xs text-slate-300">
-              <p><span className="text-slate-500">Admin:</span> hr.admin.demo@agereboot.ai / HRAdmin@123</p>
-              <p><span className="text-slate-500">Executive:</span> hr.executive.demo@agereboot.ai / HRExec@123</p>
-            </div>
-          </div>
+         
 
           <Tabs defaultValue="password" className="w-full">
             <TabsList className="w-full bg-space-light/50 border border-white/5 mb-5">
@@ -180,7 +174,7 @@ const handleForgotPassword = async () => {
                 <div>
                   <Label className="font-mono text-xs tracking-widest text-stellar-dim uppercase">Email</Label>
                   <Input data-testid="login-email-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@agereboot.ai" required className={inputCls} />
+                    placeholder="you@agereboot.ai"  className={inputCls} />
                 </div>
                 <div>
                   <Label className="font-mono text-xs tracking-widest text-stellar-dim uppercase">Password</Label>
@@ -257,8 +251,8 @@ const handleForgotPassword = async () => {
   </Button>
 </div>
 
-            <p className="font-mono text-[8px] text-slate-600 uppercase tracking-wider text-center">HR Admin / Executive Quick Access</p>
-            <div className="grid grid-cols-2 gap-2" data-testid="hcp-demo-grid">
+            {/* <p className="font-mono text-[8px] text-slate-600 uppercase tracking-wider text-center">HR Admin / Executive Quick Access</p> */}
+            {/* <div className="grid grid-cols-2 gap-2" data-testid="hcp-demo-grid">
               {HCP_DEMO_ACCOUNTS.map((acct) => {
                 const Icon = acct.icon;
                 return (
@@ -269,7 +263,7 @@ const handleForgotPassword = async () => {
                   </button>
                 );
               })}
-            </div>
+            </div> */}
           </div>
         </div>
 

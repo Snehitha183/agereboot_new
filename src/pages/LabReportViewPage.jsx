@@ -59,8 +59,8 @@ export default function LabReportViewPage() {
   const [domainFilter, setDomainFilter] = useState("all");
 
   useEffect(() => {
-    if (!user?.id) return;
-    api.get(`/api/lab-ingestion/reports/${user.id}`).then(r => {
+    if (!user?.user_id) return;
+    api.get(`/lab-ingestion/reports/${user.user_id}`).then(r => {
       const reps = r.data.reports || [];
       setReports(reps);
       if (reps.length > 0) loadDetail(reps[0].id);
@@ -68,7 +68,7 @@ export default function LabReportViewPage() {
   }, [user]);
 
   const loadDetail = (reportId) => {
-    api.get(`/api/lab-ingestion/report/${reportId}`).then(r => {
+    api.get(`/lab-ingestion/report/${reportId}`).then(r => {
       setActiveReport(reportId);
       setReportDetail(r.data);
     });

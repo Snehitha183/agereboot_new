@@ -106,7 +106,7 @@ export default function NutritionPage() {
         api.get("/nutrition/plan").catch(() => ({ data: null })),
         api.get("/nutrition/trends").catch(() => ({ data: null })),
         api.get("/nutrition/gap-adjustment").catch(() => ({ data: null })),
-        api.get("/nutrition/log").catch(() => ({ data: { logs: [] } })),
+        api.get("/nutrition/logs").catch(() => ({ data: { logs: [] } })),
       ]);
       setFlags(fRes.data);
       if (pRes.data?.plan && (pRes.data.plan.meals || Array.isArray(pRes.data.plan))) setMealPlan(pRes.data);

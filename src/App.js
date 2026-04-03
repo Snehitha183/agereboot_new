@@ -176,6 +176,7 @@ const PSY_ROLES = new Set(["psychologist"]);
 const NUT_ROLES = new Set(["nutritional_coach"]);
 const CORP_ROLES = new Set(["corporate_hr_admin", "corporate_wellness_head"]);
 const CORP_DEMO_ROLES = new Set(["hr_admin_demo", "hr_executive_demo"]);
+const EMPLOYEE_ROLES = new Set(["employee"]);
 
 function RoleDashboard() {
   const { user } = useAuth();
@@ -202,6 +203,7 @@ function ProtectedLayout() {
   if (CORP_DEMO_ROLES.has(user.role)) return <Navigate to="/corp-demo" replace />;
   if (HCP_ROLES.has(user.role)) return <Navigate to="/hcp" replace />;
   if (PHLEBOTOMIST_ROLES.has(user.role)) return <Navigate to="/phlebotomist" replace />;
+   
   return (
     <div className="min-h-screen bg-space">
       <Sidebar />

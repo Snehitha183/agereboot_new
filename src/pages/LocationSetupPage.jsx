@@ -12,7 +12,7 @@ export default function LocationSetupPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    api.get("/api/employee/address").then(r => {
+    api.get("/employee/address").then(r => {
       if (r.data.address && r.data.address.address_line) setAddress(prev => ({ ...prev, ...r.data.address }));
       if (!address.contact_number && user?.phone) setAddress(prev => ({ ...prev, contact_number: user.phone }));
     }).catch(() => {});
@@ -32,7 +32,7 @@ export default function LocationSetupPage() {
     if (!address.address_line || !address.city || !address.pin_code) return;
     setSaving(true);
     try {
-      await api.put("/api/employee/address", address);
+      await api.put("/employee/address/update", address);
       navigate("/");
     } catch { } finally { setSaving(false); }
   };

@@ -302,13 +302,13 @@ export default function HCPDashboardPage() {
         <div className="lg:col-span-7 rounded-xl border border-white/5 bg-black/20 backdrop-blur-sm p-5" data-testid="referral-tracker">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2"><UserCheck size={16} className="text-[#6366F1]" /><h3 className="font-display text-sm font-bold text-white">Referral Tracker</h3></div>
-            <div className="flex gap-2">
+            {/* <div className="flex gap-2">
               {referrals && Object.entries(referrals.stats).filter(([k]) => k !== "total").map(([status, count]) => (
                 <Badge key={status} className="font-mono text-[7px]" style={{ backgroundColor: (REF_STATUS_COLORS[status] || "#475569") + "15", color: REF_STATUS_COLORS[status] || "#475569" }}>
                   {status.replace("_", " ")}: {count}
                 </Badge>
               ))}
-            </div>
+            </div> */}
           </div>
           <div className="space-y-2 max-h-52 overflow-y-auto">
             {referrals?.referrals?.slice(0, 8).map(ref => (

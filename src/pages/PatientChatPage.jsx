@@ -71,7 +71,7 @@ function ChatMessages({ thread, messages, onSend, userId }) {
                 {m.sender_id !== userId && <div className="text-xs font-medium text-[#7B35D8] mb-1">{m.sender_name}</div>}
                 <div>{m.content}</div>
                 <div className={`text-[10px] mt-1 ${m.sender_id === userId ? "text-white/50" : "text-slate-500"}`}>
-                  {new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  {new Date(m.sent_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   {m.sender_id === userId && <span className="ml-1">{m.read ? "Read" : "Sent"}</span>}
                 </div>
               </div>
@@ -105,12 +105,12 @@ export default function PatientChatPage() {
   const [polling, setPolling] = useState(null);
 
   useEffect(() => {
-    api.get("/api/patient-chat/threads").then(r => setThreads(r.data.threads || [])).catch(() => {});
+    api.get("/patient-chat/threads").then(r => setThreads(r.data.threads || [])).catch(() => {});
   }, []);
 
   useEffect(() => {
     if (!activeThread) return;
-    const load = () => api.get(`/api/patient-chat/threads/${activeThread.id}/messages`).then(r => setMessages(r.data.messages || [])).catch(() => {});
+    const load = () => api.get(`/patient-chat/threads/${activeThread.patient_id}/messages`).then(r => setMessages(r.data.messages || [])).catch(() => {});
     load();
     const interval = setInterval(load, 5000);
     return () => clearInterval(interval);
@@ -120,7 +120,7 @@ export default function PatientChatPage() {
     if (!activeThread) return;
     const recipientId = user.id === activeThread.patient_id ? activeThread.hcp_id : activeThread.patient_id;
     try {
-      const r = await api.post(`/api/patient-chat/threads/${activeThread.id}/messages`, { recipient_id: recipientId, content });
+      const r = await api.post(`/patient-chat/threads/${activeThread.patient_id}/messages`, { recipient_id: recipientId, content });
       setMessages(prev => [...prev, r.data]);
     } catch {}
   };

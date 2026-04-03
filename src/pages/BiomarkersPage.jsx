@@ -38,9 +38,9 @@ export default function BiomarkersPage() {
         api.get("/biomarkers/predictions"),
         api.get("/biomarkers/correlation-matrix"),
         api.get("/biomarkers/manual-entries"),
-        api.get("/reports/repository"),
+        api.get("/reports/repository"), 
         api.get("/biomarkers/benchmarking"),
-        
+
 
       ]);
       setPillarData(pRes.data?.pillars);

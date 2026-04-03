@@ -62,7 +62,7 @@ export default function DashboardPage() {
     if (!user) return;
     try {
       const [scoreRes, trendRes, statsRes, rankRes, dailyRes, actionsRes, nutRes, bioAgeRes] = await Promise.all([
-        api.get(`/hps/score/${user.id}`),
+        api.get(`/hps/score/${user.user_id}`),
         api.get("/hps/trend").catch(() => ({ data: { trend: null } })),
         api.get("/employee/dashboard-stats").catch(() => ({ data: {} })),
         api.get("/employee/global-ranking").catch(() => ({ data: {} })),
@@ -72,6 +72,7 @@ export default function DashboardPage() {
         api.get("/health/organ-ages").catch(() => ({ data: null })),
       ]);
       setScore(scoreRes.data?.hps_final ? scoreRes.data : null);
+     console.log("Fetched dashboard data:", { score: scoreRes.data, trend: trendRes.data, stats: statsRes.data, ranking: rankRes.data, dailyChallenge: dailyRes.data, actionItems: actionsRes.data, nutritionScore: nutRes.data, bioAge: bioAgeRes.data });
       setTrend(trendRes.data?.current ? trendRes.data : null);
       setStats(statsRes.data);
       setRanking(rankRes.data);
@@ -181,7 +182,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* HPS Ring */}
             <div className="lg:col-span-3 glass-card rounded-lg p-6 flex flex-col items-center justify-center cosmic-glow" data-testid="hps-ring-card">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-stellar-dim uppercase mb-3">Health Performance Score</p>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-stellar-dim uppercase mb-3">Health Performance Scoress</p>
               <HPSRing score={score.hps_final} tier={score.tier} ci={score.confidence_interval} size={180} strokeWidth={12} />
               <div className="mt-3 flex gap-4">
                 <div className="text-center">
@@ -405,14 +406,14 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between mb-3">
                 <p className="font-mono text-[10px] tracking-[0.2em] text-stellar-dim uppercase">Today's Action Items</p>
                 <div className="flex items-center gap-2">
-                  {actionItems.some(i => i.category === "medication") && (
+                  {actionItems?.some(i => i.category === "medication") && (
                     <Badge variant="outline" className="border-cosmic/30 text-cosmic font-mono text-[9px]">
                       <Pill size={9} className="mr-1" />
-                      {actionItems.filter(i => i.category === "medication").length} meds due
+                      {actionItems?.filter(i => i.category === "medication").length} meds due
                     </Badge>
                   )}
                   <Badge variant="outline" className="border-white/10 text-stellar-dim font-mono text-[9px]">
-                    {actionItems.length} items
+                    {actionItems?.length} items
                   </Badge>
                 </div>
               </div>
@@ -439,13 +440,15 @@ export default function DashboardPage() {
                           className="bg-cosmic/20 hover:bg-cosmic/30 text-cosmic border border-cosmic/20 font-mono text-[8px] h-5 px-2 shrink-0">
                           Log +{item.reward}cr
                         </Button>
-                      ) : item.link ? (
-                        <ChevronRight size={12} className="text-stellar-dim cursor-pointer shrink-0"
-                          onClick={() => window.location.href = item.link} />
-                      ) : null}
+                      )  : null}
                     </div>
                   );
                 })}
+                
+                {/* : this is for above weraable navigation item.link ? (
+                        <ChevronRight size={12} className="text-stellar-dim cursor-pointer shrink-0"
+                          onClick={() => window.location.href = item.link} />
+                      ) */}
               </div>
             </div>
           </div>

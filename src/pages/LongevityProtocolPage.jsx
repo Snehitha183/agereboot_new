@@ -85,7 +85,7 @@ export default function LongevityProtocolPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get("/api/longevity-protocol/my-protocol").then(r => setProtocol(r.data.protocol)).catch(() => {}).finally(() => setLoading(false));
+    api.get("/longevity-protocol/my-protocol").then(r => setProtocol(r.data.protocol)).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   if (loading) return <div className="text-center py-12 text-slate-500">Loading your protocol...</div>;
