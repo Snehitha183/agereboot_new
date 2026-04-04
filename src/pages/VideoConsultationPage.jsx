@@ -126,7 +126,29 @@ export default function VideoConsultationPage() {
     api.get("/care-team").then(r => setCareTeam(r.data.members || [])).catch(() => {});
   }, []);
 
-  const handleJoin = (id) => { navigate(`/video-call/${id}`); };
+const handleJoin = async (consultationId) => {
+  const newTab = window.open("", "_blank");
+
+  try {
+    const res = await api.post(`/video-consultation/join/${consultationId}`);
+    const meetLink = res?.data?.meet_link;
+
+    if (meetLink) {
+      if (newTab) {
+        newTab.location.href = meetLink;
+        newTab.focus();
+      } else {
+        window.location.href = meetLink;
+      }
+    } else {
+      if (newTab) newTab.close();
+      console.error("meet_link not found in response", res?.data);
+    }
+  } catch (error) {
+    if (newTab) newTab.close();
+    console.error("Failed to join consultation:", error);
+  }
+};
 
   const upcoming = consultations.filter(c => c.status === "scheduled" || c.status === "in_progress");
   const past = consultations.filter(c => c.status === "completed");

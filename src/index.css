@@ -39,8 +39,8 @@ body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #080518;
-    color: #F0EDF8;
+    background-color: #F0EDF8;
+    color: #080518;
 }
 
 code {

@@ -95,7 +95,7 @@ export default function ProfilePage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold text-stellar tracking-tight">
-            <span className="text-cosmic">Athlete</span> Profile
+            <span className="text-cosmic">{user?.username}</span> Profile
           </h1>
           <p className="font-mono text-xs text-stellar-dim tracking-wider mt-1 uppercase">
             {user?.role || "Employee"} &middot; Joined {user?.joined_at ? new Date(user.joined_at).toLocaleDateString() : "N/A"}

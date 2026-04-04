@@ -267,9 +267,7 @@ const handleForgotPassword = async () => {
           </div>
         </div>
 
-        <p className="mt-8 text-center font-serif italic text-stellar-dim text-sm">
-          "The cosmos is infinite. So is your potential."
-        </p>
+      
       </div>
     </div>
   );

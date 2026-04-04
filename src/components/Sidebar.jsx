@@ -47,7 +47,7 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const handleLogout = () => { logout(); navigate("/login"); };
-
+console.log(user)
   return (
     <aside className="w-60 h-screen fixed left-0 top-0 bg-space-light/50 border-r border-white/5 flex flex-col z-50 overflow-y-auto">
       {/* Logo */}

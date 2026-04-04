@@ -369,36 +369,69 @@ export default function DashboardPage() {
                 <Flame size={14} className="text-aurora" />
                 <p className="font-mono text-[10px] tracking-[0.2em] text-aurora uppercase">Daily Challenge</p>
               </div>
-              {dailyChallenge && (
-                <div>
-                  <h3 className="font-display text-lg font-bold text-stellar mb-1">{dailyChallenge.title}</h3>
-                  <p className="text-stellar-dim text-sm font-body mb-3">{dailyChallenge.description}</p>
-                  <div className="flex items-center gap-3 mb-4">
-                    <Badge variant="outline" className="border-cosmic/30 text-cosmic font-mono text-[10px]">
-                      +{dailyChallenge.xp} XP
-                    </Badge>
-                    <Badge variant="outline" className="font-mono text-[10px]"
-                      style={{ borderColor: (TYPE_COLORS[dailyChallenge.type] || "#7B35D8") + "50", color: TYPE_COLORS[dailyChallenge.type] || "#7B35D8" }}>
-                      {dailyChallenge.type}
-                    </Badge>
-                    <div className="flex items-center gap-1.5 text-stellar-dim">
-                      <Gift size={12} />
-                      <span className="font-mono text-[10px]">{dailyChallenge.surprise_reward}</span>
-                    </div>
-                  </div>
-                  {dailyChallenge.completed ? (
-                    <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-md p-3">
-                      <CheckCircle size={16} className="text-emerald-400" />
-                      <span className="font-mono text-xs text-emerald-400">Completed! Reward: {dailyChallenge.surprise_reward}</span>
-                    </div>
-                  ) : (
-                    <Button data-testid="complete-daily-btn" onClick={handleCompleteDaily} disabled={completing}
-                      className="w-full bg-gradient-to-r from-cosmic to-indigo-600 hover:from-cosmic-light hover:to-indigo-500 text-white font-display font-bold uppercase tracking-wider border border-cosmic-light/20">
-                      {completing ? "Completing..." : "Mark Complete & Reveal Surprise"}
-                    </Button>
-                  )}
-                </div>
-              )}
+             {dailyChallenge?.length > 0 &&
+  dailyChallenge.map((dailyChallenge) => (
+    <div
+      key={dailyChallenge.id}
+      className="rounded-xl border border-white/10 bg-black/20 p-4"
+    >
+      <h3 className="font-display text-lg font-bold text-stellar mb-1">
+        {dailyChallenge.title}
+      </h3>
+
+      <p className="text-stellar-dim text-sm font-body mb-3">
+        {dailyChallenge.description}
+      </p>
+
+      <div className="flex items-center gap-3 mb-4 flex-wrap">
+        <Badge
+          variant="outline"
+          className="border-cosmic/30 text-cosmic font-mono text-[10px]"
+        >
+          +{dailyChallenge.xp} XP
+        </Badge>
+
+        <Badge
+          variant="outline"
+          className="font-mono text-[10px]"
+          style={{
+            borderColor:
+              (TYPE_COLORS[dailyChallenge.type] || "#7B35D8") + "50",
+            color: TYPE_COLORS[dailyChallenge.type] || "#7B35D8",
+          }}
+        >
+          {dailyChallenge.type}
+        </Badge>
+
+        <div className="flex items-center gap-1.5 text-stellar-dim">
+          <Gift size={12} />
+          <span className="font-mono text-[10px]">
+            {dailyChallenge.surprise_reward}
+          </span>
+        </div>
+      </div>
+
+      {dailyChallenge.completed ? (
+        <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-md p-3">
+          <CheckCircle size={16} className="text-emerald-400" />
+          <span className="font-mono text-xs text-emerald-400">
+            Completed! Reward: {dailyChallenge.surprise_reward}
+          </span>
+        </div>
+      ) : (
+        <Button
+          data-testid={`complete-daily-btn-${dailyChallenge.id}`}
+          onClick={() => handleCompleteDaily(dailyChallenge.id)}
+          disabled={completing === dailyChallenge.id}
+          className="w-full bg-gradient-to-r from-cosmic to-indigo-600 hover:from-cosmic-light hover:to-indigo-500 text-white font-display font-bold uppercase tracking-wider border border-cosmic-light/20"
+        >
+          {completing === dailyChallenge.id
+            ? "Completing..."
+            : "Mark Complete & Reveal Surprise"}
+        </Button>
+      )}
+    </div>
+  ))}
             </div>
 
             {/* Action Items */}

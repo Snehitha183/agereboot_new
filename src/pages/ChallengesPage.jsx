@@ -13,12 +13,11 @@ export default function ChallengesPage() {
 
   const fetchChallenges = useCallback(async () => {
     try {
-      const res = await api.get("/employee/challenges/list");
-      setChallenges(res.data?.challenges || []);
+      const res = await api.get("/employee/daily-challenge");
+      setChallenges(res.data || []);
     } catch (err) { console.error(err); }
     finally { setLoading(false); }
   }, []);
-
   useEffect(() => { fetchChallenges(); }, [fetchChallenges]);
 
   const handleJoin = async (id) => {
@@ -29,13 +28,15 @@ export default function ChallengesPage() {
     } catch (err) { toast.error("Failed to join"); }
   };
 
-  const handleProgress = async (id) => {
+  const handleProgress = async (id, currentProgress) => {
     try {
-      const res = await api.post(`/employee/challenges/${id}/progress`, { increment: 1 });
+      const res = await api.patch(`/employee/challenges/${id}/progress`, { progress: currentProgress+10});
       if (res.data.completed) toast.success("Challenge completed! Rewards earned!");
-      else toast.success(`Progress: ${res.data.progress}/${res.data.target}`);
+      else toast.success(`Progress: ${res.data.
+progress_percent
+}/${res.data.target}`);
       fetchChallenges();
-    } catch (err) { toast.error("Failed to update"); }
+  } catch (err) { toast.error("Failed to update"); }
   };
 
   const typeColors = { steps: "#0F9F8F", sleep: "#4F46E5", nutrition: "#D97706", hps_improvement: "#7B35D8", biomarker: "#EF4444", exercise: "#0F9F8F" };
@@ -55,7 +56,7 @@ export default function ChallengesPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {challenges.map(ch => {
-          const progressPct = ch.target_value > 0 ? Math.min(100, (ch.user_progress / ch.target_value) * 100) : 0;
+          const progressPct = ch.target > 0 ? Math.min(100, (ch.progress / ch.target) * 100) : 0;
           const color = typeColors[ch.type] || "#7B35D8";
           return (
             <div key={ch.id} data-testid={`challenge-${ch.id}`} className="glass-card rounded-lg p-5 flex flex-col gap-3">
@@ -65,18 +66,18 @@ export default function ChallengesPage() {
                   <Users size={10} /> {ch.participant_count}
                 </div>
               </div>
-              <h3 className="font-display text-lg font-bold text-stellar">{ch.name}</h3>
+              <h3 className="font-display text-lg font-bold text-stellar">{ch.title}</h3>
               <p className="text-stellar-dim text-xs font-body leading-relaxed">{ch.description}</p>
               <div className="flex items-center gap-3 font-mono text-[9px] text-stellar-dim">
                 <span>{ch.duration_days} days</span>
-                <span className="text-aurora">{ch.reward_credits} credits</span>
+                <span className="text-aurora">{ch.surprise_reward} credits</span>
               </div>
               {/* Progress bar */}
               {ch.user_joined && (
                 <div>
                   <div className="flex justify-between font-mono text-[9px] text-stellar-dim mb-1">
                     <span>Progress</span>
-                    <span>{ch.user_progress}/{ch.target_value}</span>
+                    <span>{ch.progress}/{ch.target}</span>
                   </div>
                   <div className="h-2 bg-white/5 rounded-full overflow-hidden">
                     <div className="h-full rounded-full transition-all" style={{ width: `${progressPct}%`, backgroundColor: color }} />
@@ -90,7 +91,7 @@ export default function ChallengesPage() {
                     <Play size={12} className="mr-1" /> Join Challenge
                   </Button>
                 ) : progressPct < 100 ? (
-                  <Button data-testid={`progress-${ch.id}`} onClick={() => handleProgress(ch.id)} size="sm"
+                  <Button data-testid={`progress-${ch.id}`} onClick={() => handleProgress(ch.id,ch.progress)} size="sm"
                     className="flex-1 font-display text-xs uppercase tracking-wider border" style={{ borderColor: `${color}30`, color, background: `${color}10` }}>
                     <Target size={12} className="mr-1" /> Log Progress
                   </Button>

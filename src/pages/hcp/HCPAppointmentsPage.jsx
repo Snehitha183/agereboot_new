@@ -47,6 +47,7 @@ export default function HCPAppointmentsPage() {
       api.get("/cc/members"),
     ]).then(([aRes, mRes]) => {
       setAppointments(aRes.data.appointments || []);
+      console.log("Fetched appointments:", aRes.data.appointments); // Debug log/
       setMembers(mRes.data.members || []);
       setLoading(false);
     }).catch(() => setLoading(false));
